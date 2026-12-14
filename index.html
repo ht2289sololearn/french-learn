@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法語入門學習</title>
+<meta name="claude:search" content="給零基礎中文使用者的法語入門學習程式。依主題單元學習日常用語與基礎文法，可點擊聆聽法語發音、翻閃卡、做選擇題測驗，並記錄已學會的句子。藍白紅的巴黎風格介面，像語言學習 App 或單字卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#121833,#eef1ff);--mute:light-dark(#5a6182,#a4abd0);
+--blue:#1f3fbf;--blue2:light-dark(#e9edfc,#18215a);--red:#e8384f;--line:light-dark(#dfe3f3,#27306a);--card:light-dark(#ffffff,#121a44);--ok:#1f9d6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0}
+.fr{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+header{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:28px 0}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+header p{margin:10px 0 18px;color:#d6defc;max-width:34em}
+.stats{display:flex;gap:28px;flex-wrap:wrap;padding-bottom:22px}
+.stats b{display:block;font-size:30px;line-height:1}
+.stats span{font-size:14px;color:#c4cff7}
+header svg{width:100%;height:auto;display:block;max-height:240px}
+
+nav.units{background:var(--blue2);border-bottom:1px solid var(--line)}
+nav.units .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+nav.units button{flex:none;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;white-space:nowrap}
+nav.units button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav.units small{opacity:.7;margin-left:6px}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-block:28px 48px}
+.unit-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.unit-head h2{font-size:clamp(26px,3.4vw,36px)}
+.unit-head p{margin:6px 0 0;color:var(--mute)}
+.modes{display:flex;background:var(--blue2);border-radius:12px;padding:4px}
+.modes button{padding:6px 16px;border-radius:9px;font-weight:500}
+.modes button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002;color:var(--blue)}
+:root[data-theme=dark] .modes button[aria-pressed=true]{color:#fff}
+
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.row.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.play{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.row .f{font-size:22px;line-height:1.2}
+.row .p{color:var(--red);font-size:14px;letter-spacing:.02em}
+.row .z{color:var(--mute);font-size:15px}
+.row .n{font-size:14px;color:var(--mute);margin-top:4px;padding-left:10px;border-left:2px solid var(--line)}
+.chk{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk svg{width:20px;height:20px}
+
+.flash{display:grid;gap:16px;justify-items:center}
+.card{width:100%;max-width:560px;min-height:300px;border-radius:22px;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:28px;position:relative}
+.card.back{background:var(--card);color:var(--ink);border:2px solid var(--blue)}
+.card .f{font-size:clamp(30px,5vw,44px);line-height:1.15}
+.card .p{color:#ffc5cd;margin-top:10px}
+.card.back .p{color:var(--red)}
+.card .z{font-size:22px;margin-top:8px}
+.card .hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;opacity:.7}
+.card .cnt{position:absolute;top:14px;right:18px;font-size:14px;opacity:.75}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+
+.quiz{max-width:620px}
+.qbar{height:8px;background:var(--blue2);border-radius:9px;overflow:hidden;margin-bottom:20px}
+.qbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:15px;color:var(--mute)}
+.qf{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.qf .f{font-size:clamp(28px,4vw,38px);line-height:1.15}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:17px}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.result{text-align:center;padding:36px 16px;border:1px solid var(--line);border-radius:20px}
+.result b{display:block;font-size:64px;color:var(--blue);line-height:1}
+:root[data-theme=dark] .result b{color:#8ea4ff}
+
+aside{display:grid;gap:18px;align-content:start}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.box h3{font-size:18px;margin-bottom:10px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:6px 0}
+.box .fr{font-size:18px}
+.tip{background:var(--blue2);border:0}
+.prog{display:grid;gap:8px}
+.prog div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}
+.prog s{display:block;height:8px;border-radius:9px;background:var(--line);text-decoration:none;overflow:hidden}
+.prog s i{display:block;height:100%;background:var(--ok)}
+.set{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.set input{accent-color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:18px}
+.warn{font-size:13px;color:var(--mute);margin-top:8px}
+
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}header .wrap{grid-template-columns:minmax(0,1fr)}header svg{max-height:150px}}
+@media(max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;padding:10px}.play{width:44px;height:44px}.row .f{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>從零開始學法語</h1>
+   <p>九個單元：先搞懂發音，再學每天用得到的句子，最後打好基礎文法。每句都能按下聆聽真人般的法語發音。</p>
+   <div class="stats">
+    <div><b id="sDone">0</b><span>句已學會</span></div>
+    <div><b id="sTotal">0</b><span>句全部內容</span></div>
+    <div><b id="sBest">–</b><span>最佳測驗分數</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 420 240" aria-hidden="true">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f52d6"/><stop offset="1" stop-color="#1f3fbf"/></linearGradient></defs>
+   <circle cx="330" cy="70" r="34" fill="#ffd6a0" opacity=".9"/>
+   <path d="M0 240V196q30-14 60-6t70-4 70 2 80-10 70 6 70-2v58z" fill="#3a5ae0" opacity=".6"/>
+   <g fill="#16308f">
+    <rect x="20" y="170" width="46" height="70"/><rect x="70" y="150" width="38" height="90"/><path d="M70 150l19-16 19 16z"/>
+    <rect x="290" y="160" width="44" height="80"/><rect x="338" y="176" width="60" height="64"/><path d="M338 176l30-18 30 18z"/>
+   </g>
+   <g fill="#fff" opacity=".85"><rect x="28" y="182" width="8" height="10"/><rect x="48" y="182" width="8" height="10"/><rect x="80" y="166" width="7" height="10"/><rect x="94" y="166" width="7" height="10"/><rect x="300" y="174" width="8" height="10"/><rect x="316" y="174" width="8" height="10"/><rect x="350" y="192" width="8" height="10"/><rect x="372" y="192" width="8" height="10"/></g>
+   <g stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M200 18v12M196 30h8l14 70h-26l4-70M188 100h36l20 62h-76l20-62M168 162h76l26 78M168 162l-26 78"/>
+    <path d="M162 196h88"/><path d="M178 240q28-40 56 0" />
+    <path d="M196 60h20M192 130h28"/>
+   </g>
+   <path d="M150 240h112" stroke="#fff" stroke-width="3"/>
+   <g transform="translate(250 196)"><rect width="9" height="20" fill="#fff"/><rect x="9" width="9" height="20" fill="#fff" opacity=".6"/><rect x="18" width="9" height="20" fill="#e8384f"/><path d="M0 0v44" stroke="#fff" stroke-width="2"/></g>
+   <text x="40" y="60" fill="#fff" font-family="DM Serif Display,serif" font-size="30">Bonjour !</text>
+   <text x="44" y="86" fill="#c4cff7" font-size="15">你好！</text>
+  </svg>
+ </div>
+</header>
+
+<nav class="units" aria-label="單元"><div class="wrap" id="units"></div></nav>
+
+<main><div class="wrap">
+ <section>
+  <div class="unit-head">
+   <div><h2 id="uTitle"></h2><p id="uDesc"></p></div>
+   <div class="modes" role="group" aria-label="學習模式">
+    <button id="mList" aria-pressed="true">句子</button>
+    <button id="mFlash" aria-pressed="false">閃卡</button>
+    <button id="mQuiz" aria-pressed="false">測驗</button>
+   </div>
+  </div>
+  <div id="stage"></div>
+ </section>
+ <aside>
+  <div class="box tip"><h3 id="tipT">本單元重點</h3><div id="tip"></div></div>
+  <div class="box"><h3>學習進度</h3><div class="prog" id="prog"></div></div>
+  <div class="box">
+   <h3>發音設定</h3>
+   <div class="set"><label for="rate">語速</label><input type="range" id="rate" min="0.7" max="1.2" step="0.1" value="0.8"><span id="rateV">0.8×</span></div>
+   <p class="warn" id="voiceNote">正在準備語音…</p>
+  </div>
+ </aside>
+</div></main>
+<footer><div class="wrap">拼音提示（紅字）是用英文字母模擬的近似讀法，只供參考，請以語音為準。發音音檔由開源語音合成（Piper，SIWIS 法語語音，CC-BY 4.0）產生。學習紀錄只存在這台裝置的瀏覽器裡。</div></footer>
+
+<script>
+{
+const U=[
+{id:"sound",t:"發音入門",d:"法語拼字跟讀音的關係很規律，先學會這幾條，看到字就大概念得出來。",
+tip:`<ul><li>字尾的子音通常<b>不發音</b>：petit 念 pe-TEE，Paris 念 pa-REE。但 c、r、f、l 常會念（可記 CaReFuL）。</li><li>字尾的 <b>e</b> 不發音：France 念 FRAHNS。</li><li><b>h</b> 永遠不發音：hôtel 念 o-TEL。</li><li><b>r</b> 從喉嚨後面發，像輕輕漱口。</li><li>重音固定在<b>最後一個音節</b>。</li><li><b>連音</b>：vous‿avez 念 voo-za-VAY，前字尾音接到後字母音。</li></ul>`,
+w:[
+["ou","oo","像「烏」，如 vous（您）","vous"],
+["u","ü","嘴型念「烏」，舌頭念「衣」= 注音ㄩ，如 tu（你）","tu"],
+["eu","uh","像「さ」輕聲，如 deux（二）","deux"],
+["oi","wa","念「哇」，如 moi（我）","moi"],
+["ai / è","eh","像「欸」，如 lait（牛奶）","lait"],
+["é","ay","像「ㄝ」，嘴角往兩邊拉，如 café","café"],
+["au / eau","oh","念「歐」，如 eau（水）","eau"],
+["an / en","ahn","鼻音的「昂」，如 enfant（小孩）","enfant"],
+["on","ohn","鼻音的「翁」，如 bon（好）","bon"],
+["in / ain","an","鼻音的「安」偏扁，如 pain（麵包）","pain"],
+["ch","sh","像「噓」，如 chat（貓）","chat"],
+["gn","ny","像「捏」，如 montagne（山）","montagne"],
+["j / ge","zh","像捲舌「日」但更柔，如 je（我）","je"],
+["qu","k","念 k，u 不發音，如 qui（誰）","qui"]]},
+{id:"hello",t:"問候與禮貌",d:"見面、道別、道謝和道歉——法國人非常重視禮貌，進店一定先說 Bonjour。",
+tip:`<ul><li><span class="fr">Bonjour</span> 用到傍晚，晚上改用 <span class="fr">Bonsoir</span>。</li><li><b>tu</b>（你）對朋友、家人；<b>vous</b>（您）對陌生人、長輩，不確定時一律用 vous。</li><li><span class="fr">Salut</span> 很隨便，只對熟人。</li></ul>`,
+w:[
+["Bonjour","bon-ZHOOR","你好／早安（白天）"],
+["Bonsoir","bon-SWAHR","晚上好"],
+["Salut","sa-LÜ","嗨／掰（熟人）"],
+["Au revoir","oh ruh-VWAHR","再見"],
+["Bonne nuit","bun NWEE","晚安（睡前）"],
+["À bientôt","a byan-TOH","待會見／再會"],
+["Merci","mair-SEE","謝謝"],
+["Merci beaucoup","mair-SEE boh-KOO","非常謝謝"],
+["De rien","duh RYAN","不客氣"],
+["S'il vous plaît","seel voo PLEH","請（對您）"],
+["Excusez-moi","ex-kü-zay MWA","不好意思（引起注意）"],
+["Pardon","par-DOHN","對不起／借過"],
+["Comment allez-vous ?","ko-mahn ta-lay VOO","您好嗎？"],
+["Ça va ?","sa VA","還好嗎？（口語）"],
+["Ça va bien, merci.","sa va BYAN mair-SEE","很好，謝謝。"]]},
+{id:"me",t:"自我介紹",d:"說出你的名字、來自哪裡、會不會說法語。",
+tip:`<ul><li><b>Je</b>（我）遇到母音開頭的字會縮成 <b>J'</b>：J'habite、J'ai。</li><li>形容詞分陰陽性：男生 <span class="fr">taïwanais</span>，女生 <span class="fr">taïwanaise</span>（多一個 e，字尾 s 要念出來）。</li></ul>`,
+w:[
+["Je m'appelle Lin.","zhuh ma-PEL lin","我叫小林。"],
+["Comment vous appelez-vous ?","ko-mahn voo za-play VOO","您叫什麼名字？"],
+["Enchanté(e).","ahn-shahn-TAY","很高興認識你。"],
+["Je suis taïwanais(e).","zhuh swee ta-ee-wa-NEH(Z)","我是台灣人。"],
+["Je viens de Taïwan.","zhuh vyan duh ta-ee-WAHN","我來自台灣。"],
+["J'habite à Taipei.","zha-BEET a tai-PAY","我住在台北。"],
+["J'ai trente ans.","zhay trahnt AHN","我三十歲。","法語說「我有三十年」"],
+["Je suis étudiant(e).","zhuh swee zay-tü-DYAHN(T)","我是學生。"],
+["Je parle un peu français.","zhuh parl uhn puh frahn-SEH","我會說一點法語。"],
+["Je ne comprends pas.","zhuh nuh kohn-prahn PAH","我聽不懂。"],
+["Vous parlez anglais ?","voo par-lay zahn-GLEH","您說英語嗎？"],
+["Pouvez-vous répéter ?","poo-vay voo ray-pay-TAY","可以再說一次嗎？"],
+["Plus lentement, s'il vous plaît.","plü lahnt-MAHN seel voo PLEH","請說慢一點。"]]},
+{id:"num",t:"數字與價格",d:"0 到 100 的關鍵數字。法語 70、80、90 是用算式說的，要特別記。",
+tip:`<ul><li>70 = <span class="fr">soixante-dix</span>（60+10）</li><li>80 = <span class="fr">quatre-vingts</span>（4×20）</li><li>90 = <span class="fr">quatre-vingt-dix</span>（4×20+10）</li><li>21、31… 要加 <b>et</b>：<span class="fr">vingt et un</span>。</li></ul>`,
+w:[
+["zéro","zay-ROH","0"],["un","uhn","1"],["deux","duh","2"],["trois","trwah","3"],["quatre","KATR","4"],["cinq","sank","5"],["six","sees","6"],["sept","set","7"],["huit","weet","8"],["neuf","nuhf","9"],["dix","dees","10"],
+["onze","ohnz","11"],["douze","dooz","12"],["quinze","kanz","15"],["vingt","van","20"],["vingt et un","van tay UHN","21"],["trente","trahnt","30"],["cinquante","san-KAHNT","50"],
+["soixante-dix","swa-sahnt DEES","70"],["quatre-vingts","ka-truh VAN","80"],["quatre-vingt-dix","ka-truh van DEES","90"],["cent","sahn","100"],
+["C'est combien ?","seh kohn-BYAN","多少錢？"],["Dix euros.","dee zuh-ROH","十歐元。"]]},
+{id:"food",t:"餐廳與咖啡館",d:"從入座、點餐到買單，一套走完。",
+tip:`<ul><li>點東西最萬用：<span class="fr">Je voudrais…</span>（我想要…），比 Je veux 有禮貌。</li><li><span class="fr">un</span> 用在陽性名詞，<span class="fr">une</span> 用在陰性名詞。</li><li>法國買單要主動說 <span class="fr">L'addition</span>，服務生不會自己拿來。</li></ul>`,
+w:[
+["Une table pour deux, s'il vous plaît.","ün TABL poor DUH seel voo PLEH","兩位，謝謝。"],
+["La carte, s'il vous plaît.","la KART seel voo PLEH","請給我菜單。"],
+["Je voudrais un café.","zhuh voo-DREH uhn ka-FAY","我想要一杯咖啡。"],
+["Un croissant, s'il vous plaît.","uhn krwa-SAHN seel voo PLEH","請給我一個可頌。"],
+["Une carafe d'eau","ün ka-RAF DOH","一壺水（免費自來水）"],
+["Qu'est-ce que vous recommandez ?","kes kuh voo ruh-ko-mahn-DAY","您推薦什麼？"],
+["Je suis végétarien(ne).","zhuh swee vay-zhay-ta-RYAN","我吃素。"],
+["Sans viande, s'il vous plaît.","sahn VYAHND seel voo PLEH","請不要肉。"],
+["C'est délicieux !","seh day-lee-SYUH","好好吃！"],
+["L'addition, s'il vous plaît.","la-dee-SYOHN seel voo PLEH","請買單。"],
+["Je peux payer par carte ?","zhuh puh pay-YAY par KART","可以刷卡嗎？"],
+["le pain","luh PAN","麵包"],["le fromage","luh fro-MAHZH","起司"],["l'eau","LOH","水"],["le vin","luh VAN","葡萄酒"]]},
+{id:"shop",t:"購物",d:"逛市集、服飾店、超市時用得到的句子。",
+tip:`<ul><li>進店說 <span class="fr">Bonjour</span>、離開說 <span class="fr">Merci, au revoir</span>，不說會被當作沒禮貌。</li><li>只是看看：<span class="fr">Je regarde, merci.</span></li></ul>`,
+w:[
+["Je regarde, merci.","zhuh ruh-GARD mair-SEE","我只是看看，謝謝。"],
+["Je cherche…","zhuh SHAIRSH","我在找…"],
+["Vous avez ça en bleu ?","voo za-vay SA ahn BLUH","這個有藍色的嗎？"],
+["Je peux essayer ?","zhuh puh eh-say-YAY","可以試穿嗎？"],
+["C'est trop cher.","seh troh SHAIR","太貴了。"],
+["C'est trop grand / petit.","seh troh GRAHN / puh-TEE","太大／太小了。"],
+["Je le prends.","zhuh luh PRAHN","我要買這個。"],
+["Un sac, s'il vous plaît.","uhn SAK seel voo PLEH","請給我一個袋子。"],
+["Un kilo de pommes","uhn kee-LOH duh POM","一公斤蘋果"],
+["C'est tout, merci.","seh TOO mair-SEE","就這些，謝謝。"]]},
+{id:"go",t:"問路與交通",d:"找地點、搭地鐵、坐火車。",
+tip:`<ul><li><span class="fr">Où est…?</span>（…在哪裡？）後面接任何地點就能用。</li><li>方向三兄弟：<span class="fr">à gauche</span> 左、<span class="fr">à droite</span> 右、<span class="fr">tout droit</span> 直走。</li></ul>`,
+w:[
+["Où est la gare ?","oo eh la GAR","火車站在哪裡？"],
+["Où sont les toilettes ?","oo sohn lay twa-LET","廁所在哪裡？"],
+["Le métro, c'est par où ?","luh may-TROH seh par OO","地鐵往哪邊走？"],
+["C'est loin ?","seh LWAN","遠嗎？"],
+["C'est près d'ici.","seh preh dee-SEE","離這裡很近。"],
+["à gauche","a GOHSH","往左"],
+["à droite","a DRWAT","往右"],
+["tout droit","too DRWAH","直走"],
+["Un billet pour Lyon, s'il vous plaît.","uhn bee-YEH poor lee-OHN seel voo PLEH","一張到里昂的票。"],
+["aller-retour","a-lay ruh-TOOR","來回票"],
+["À quelle heure part le train ?","a kel UHR par luh TRAN","火車幾點開？"],
+["Je suis perdu(e).","zhuh swee pair-DÜ","我迷路了。"]]},
+{id:"time",t:"時間與日期",d:"星期、時段與約時間的說法。",
+tip:`<ul><li>星期和月份在法語裡<b>小寫</b>：lundi、janvier。</li><li>時間用 <span class="fr">Il est … heure(s)</span>：Il est trois heures = 三點。</li></ul>`,
+w:[
+["Quelle heure est-il ?","kel uh-reh TEEL","現在幾點？"],
+["Il est trois heures.","eel eh trwa ZUHR","現在三點。"],
+["aujourd'hui","oh-zhoor-DWEE","今天"],
+["demain","duh-MAN","明天"],
+["hier","YAIR","昨天"],
+["le matin","luh ma-TAN","早上"],
+["le soir","luh SWAHR","晚上"],
+["lundi","luhn-DEE","星期一"],["mardi","mar-DEE","星期二"],["mercredi","mair-kruh-DEE","星期三"],["jeudi","zhuh-DEE","星期四"],["vendredi","vahn-druh-DEE","星期五"],["samedi","sam-DEE","星期六"],["dimanche","dee-MAHNSH","星期日"],
+["On se voit demain ?","ohn suh vwa duh-MAN","我們明天見面？"]]},
+{id:"gram",t:"基礎文法",d:"最常用的兩個動詞 être（是）和 avoir（有），加上冠詞與否定句。",
+tip:`<ul><li><b>名詞有陰陽性</b>：le / un（陽性），la / une（陰性），les / des（複數）。母音前 le、la 變 l'。</li><li><b>否定句</b>：把動詞夾在 <span class="fr">ne … pas</span> 中間：Je <b>ne</b> suis <b>pas</b>…</li><li><b>問句</b>最簡單的方法：直述句尾音上揚。Tu es fatigué ? ↗</li><li>語序跟中文一樣是「主詞＋動詞＋受詞」。</li></ul>`,
+w:[
+["je suis","zhuh SWEE","我是（être）"],["tu es","tü EH","你是"],["il / elle est","eel / el EH","他／她是"],["nous sommes","noo SUM","我們是"],["vous êtes","voo ZET","您／你們是"],["ils / elles sont","eel / el SOHN","他們是"],
+["j'ai","ZHAY","我有（avoir）"],["tu as","tü A","你有"],["il / elle a","eel / el A","他／她有"],["nous avons","noo za-VOHN","我們有"],["vous avez","voo za-VAY","您／你們有"],["ils / elles ont","eel / el ZOHN","他們有"],
+["le garçon / la fille","luh gar-SOHN / la FEE","男孩（陽）／女孩（陰）"],
+["un livre / une pomme","uhn LEEVR / ün POM","一本書／一顆蘋果"],
+["Je ne suis pas fatigué(e).","zhuh nuh swee pah fa-tee-GAY","我不累。（否定句）"],
+["Je n'ai pas de voiture.","zhuh nay pah duh vwa-TÜR","我沒有車。"],
+["Tu as faim ?","tü a FAN","你餓了嗎？（用「有餓」表達）"]]}
+];
+
+const K="frLearn1";let S={done:{},best:null,unit:"sound",mode:"list",rate:.8};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+S.rate=Math.min(1.2,Math.max(.7,+S.rate||.8));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=(u,i)=>u+":"+i;
+const say=w=>S.unit==="sound"?w[3]:w[0].replace(/\(e\)|\(ne\)|\(s\)/g,"").replace(/…/g,"");
+const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>',chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'};
+
+let voice=null,T=null;
+const note=t=>$("voiceNote").textContent=t;
+const pickVoice=()=>{try{const v=(speechSynthesis.getVoices()||[]).filter(x=>/^fr/i.test(x.lang));voice=v.find(x=>/fr-FR/i.test(x.lang))||v[0]||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+note("正在準備語音…");
+(async()=>{try{T=await window.claude?.use?.("tts")}catch(e){T=null}
+ note("按下藍色喇叭按鈕聆聽法語發音（已內建錄好的音檔）。")})();
+const browserSay=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";if(voice)u.voice=voice;u.rate=S.rate;speechSynthesis.speak(u)}catch(e){note("這個瀏覽器無法播放語音，請參考紅字拼音。")}};
+const speak=t=>{if(T){T.speak(t,{language:"fr",rate:S.rate}).catch(err=>{const c=err&&err.code;
+  if(c==="not_granted"){T=null;note("語音功能已被關閉，改用瀏覽器語音。");browserSay(t)}
+  else if(c==="rate_limited")note("播放太頻繁了，請稍等幾秒再按。");
+  else if(c!=="viewer_stopped"&&c!=="replaced")browserSay(t)});return}
+ browserSay(t)};
+
+const A=new Audio();A.preload="none";
+const play=i=>{const u=unit(),w=u.w[i];try{A.pause();A.src="a/"+u.id+"-"+i+".mp3";A.playbackRate=S.rate;A.preservesPitch=true;A.webkitPreservesPitch=true;
+ const p=A.play();if(p)p.then(()=>note("正在播放錄好的法語發音。")).catch(e=>{if(e&&e.name==="AbortError")return;note("音檔播放失敗，改用語音朗讀。");speak(say(w))})}catch(e){speak(say(w))}};
+const unit=()=>U.find(u=>u.id===S.unit)||U[0];
+const total=U.reduce((a,u)=>a+u.w.length,0);
+const doneIn=u=>u.w.filter((_,i)=>S.done[key(u.id,i)]).length;
+
+function head(){
+ $("sDone").textContent=Object.keys(S.done).filter(k=>S.done[k]).length;
+ $("sTotal").textContent=total;$("sBest").textContent=S.best==null?"–":S.best+"%";
+ $("units").innerHTML=U.map((u,i)=>`<button data-u="${u.id}" aria-pressed="${u.id===S.unit}">${i+1}. ${u.t}<small>${doneIn(u)}/${u.w.length}</small></button>`).join("");
+ $("prog").innerHTML=U.map(u=>{const p=Math.round(doneIn(u)/u.w.length*100);return `<div><span>${u.t}</span><s><i style="width:${p}%"></i></s><span>${p}%</span></div>`}).join("");
+ const u=unit();$("uTitle").textContent=u.t;$("uDesc").textContent=u.d;$("tip").innerHTML=u.tip;
+ ["List","Flash","Quiz"].forEach(m=>$("m"+m).setAttribute("aria-pressed",S.mode===m.toLowerCase()));
+}
+
+function list(){const u=unit();
+ $("stage").innerHTML=`<div class="list">${u.w.map((w,i)=>{const d=!!S.done[key(u.id,i)];return `<div class="row${d?" done":""}">
+ <button class="play" data-say="${i}" aria-label="聆聽 ${esc(w[0])}">${IC.play}</button>
+ <div><div class="f fr">${esc(w[0])}</div><div class="p">${esc(w[1])}</div><div class="z">${esc(w[2])}</div>${u.id!=="sound"&&w[3]?`<div class="n">${esc(w[3])}</div>`:""}</div>
+ <button class="chk" data-chk="${i}" aria-pressed="${d}" aria-label="標記為已學會">${IC.chk}</button></div>`}).join("")}</div>`}
+
+let fc={i:0,back:false,order:[]};
+function flash(){const u=unit();if(fc.order.length!==u.w.length)fc.order=u.w.map((_,i)=>i);
+ const i=fc.order[fc.i],w=u.w[i];
+ $("stage").innerHTML=`<div class="flash">
+ <button class="card${fc.back?" back":""}" id="card" aria-label="翻面">
+  <span class="cnt">${fc.i+1} / ${u.w.length}</span>
+  ${fc.back?`<span><span class="f fr" style="display:block">${esc(w[0])}</span><span class="p" style="display:block">${esc(w[1])}</span><span class="z" style="display:block">${esc(w[2])}</span></span>`
+   :`<span><span class="f fr" style="display:block">${esc(w[0])}</span></span>`}
+  <span class="hint">${fc.back?"":"先想想意思，再點一下翻面"}</span>
+ </button>
+ <div class="ctrl">
+  <button class="btn" id="fPrev">上一張</button>
+  <button class="btn pri" id="fSay">聆聽</button>
+  <button class="btn" id="fShuf">打亂順序</button>
+  <button class="btn ${S.done[key(u.id,i)]?"":"red"}" id="fKnow">${S.done[key(u.id,i)]?"已學會 ✓":"我會了"}</button>
+  <button class="btn" id="fNext">下一張</button>
+ </div></div>`}
+
+let qz=null;
+function mkQuiz(){const u=unit(),pool=[...u.w.keys()].sort(()=>Math.random()-.5).slice(0,Math.min(8,u.w.length));
+ qz={u:u.id,n:0,score:0,qs:pool.map(i=>{const others=[...u.w.keys()].filter(j=>j!==i&&u.w[j][2]!==u.w[i][2]).sort(()=>Math.random()-.5).slice(0,3);return{i,opts:[i,...others].sort(()=>Math.random()-.5),ans:null}})}}
+function quiz(){if(!qz||qz.u!==S.unit)mkQuiz();const u=unit();
+ if(qz.n>=qz.qs.length){const pct=Math.round(qz.score/qz.qs.length*100);
+  if(S.best==null||pct>S.best){S.best=pct;save();head()}
+  $("stage").innerHTML=`<div class="result quiz"><b>${pct}%</b><p>答對 ${qz.score} / ${qz.qs.length} 題。${pct===100?"太棒了，可以前往下一單元！":pct>=60?"不錯！把答錯的句子再聽幾次。":"別灰心，先回「句子」模式多聽幾遍。"}</p><div class="ctrl"><button class="btn pri" id="qAgain">再測一次</button><button class="btn" id="qList">回到句子</button></div></div>`;return}
+ const q=qz.qs[qz.n],w=u.w[q.i];
+ $("stage").innerHTML=`<div class="quiz"><div class="qbar"><i style="width:${qz.n/qz.qs.length*100}%"></i></div>
+ <div class="q">第 ${qz.n+1} 題，共 ${qz.qs.length} 題：這是什麼意思？</div>
+ <div class="qf"><button class="play" data-qsay="1" aria-label="聆聽">${IC.play}</button><span class="f fr">${esc(w[0])}</span></div>
+ <div class="opts">${q.opts.map(j=>{let c="";if(q.ans!=null){if(j===q.i)c="right";else if(j===q.ans)c="wrong"}return `<button data-opt="${j}" class="${c}" ${q.ans!=null?"disabled":""}>${esc(u.w[j][2])}</button>`}).join("")}</div>
+ ${q.ans!=null?`<p class="q" style="margin-top:14px">讀音：<span style="color:var(--red)">${esc(w[1])}</span></p><div class="ctrl" style="justify-content:flex-start"><button class="btn pri" id="qNext">${qz.n+1<qz.qs.length?"下一題":"看結果"}</button></div>`:""}</div>`;
+ if(q.ans==null)play(q.i)}
+
+function render(){head();({list,flash,quiz})[S.mode]()}
+
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const u=unit();
+ if(t.dataset.u){S.unit=t.dataset.u;fc={i:0,back:false,order:[]};qz=null;save();render();return}
+ if(t.id==="mList"||t.id==="mFlash"||t.id==="mQuiz"){S.mode=t.id.slice(1).toLowerCase();if(S.mode==="quiz")qz=null;save();render();return}
+ if(t.dataset.say!=null){play(+t.dataset.say);return}
+ if(t.dataset.chk!=null){const k=key(u.id,+t.dataset.chk);S.done[k]=!S.done[k];if(!S.done[k])delete S.done[k];save();render();return}
+ if(t.id==="card"){fc.back=!fc.back;if(fc.back)play(fc.order[fc.i]);flash();return}
+ if(t.id==="fNext"||t.id==="fPrev"){fc.i=(fc.i+(t.id==="fNext"?1:-1)+u.w.length)%u.w.length;fc.back=false;flash();return}
+ if(t.id==="fSay"){play(fc.order[fc.i]);return}
+ if(t.id==="fShuf"){fc.order=[...u.w.keys()].sort(()=>Math.random()-.5);fc.i=0;fc.back=false;flash();return}
+ if(t.id==="fKnow"){const k=key(u.id,fc.order[fc.i]);S.done[k]=true;save();head();fc.i=(fc.i+1)%u.w.length;fc.back=false;flash();return}
+ if(t.dataset.qsay){play(qz.qs[qz.n].i);return}
+ if(t.dataset.opt!=null){const q=qz.qs[qz.n];q.ans=+t.dataset.opt;if(q.ans===q.i){qz.score++;S.done[key(u.id,q.i)]=true;save();head()}quiz();return}
+ if(t.id==="qNext"){qz.n++;quiz();return}
+ if(t.id==="qAgain"){qz=null;quiz();return}
+ if(t.id==="qList"){S.mode="list";save();render();return}
+});
+document.addEventListener("keydown",e=>{if(S.mode!=="flash"||/INPUT/.test(e.target.tagName))return;
+ if(e.key==="ArrowRight")$("fNext")?.click();else if(e.key==="ArrowLeft")$("fPrev")?.click();else if(e.key===" "&&e.target===document.body){e.preventDefault();$("card")?.click()}});
+$("rate").value=S.rate;$("rateV").textContent=S.rate+"×";
+$("rate").addEventListener("input",e=>{S.rate=+e.target.value;A.playbackRate=S.rate;$("rateV").textContent=S.rate+"×";save()});
+render();
+}
+</script>
+</body>
+</html>
